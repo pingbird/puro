@@ -133,7 +133,7 @@ Future<void> unzip({
     } else {
       await runProcess(scope, 'powershell', [
         '-Command',
-        'Import-Module Microsoft.PowerShell.Archive; Expand-Archive -Path "${escapePowershellString(zipFile.path)}" -DestinationPath "${escapePowershellString(destination.path)}" -Force',
+        'Import-Module Microsoft.PowerShell.Archive; Expand-Archive -Path ${escapePowershellString(zipFile.path)} -DestinationPath ${escapePowershellString(destination.path)} -Force',
       ], throwOnFailure: true);
     }
   } else if (Platform.isLinux || Platform.isMacOS) {
