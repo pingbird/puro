@@ -16,6 +16,7 @@ import '../logger.dart';
 import '../process.dart';
 import '../progress.dart';
 import '../provider.dart';
+import '../string_utils.dart';
 import '../terminal.dart';
 import 'create.dart';
 import 'gc.dart';
@@ -131,10 +132,8 @@ Future<void> unzip({
       ], throwOnFailure: true);
     } else {
       await runProcess(scope, 'powershell', [
-        'Import-Module Microsoft.PowerShell.Archive; Expand-Archive',
-        zipFile.path,
-        '-DestinationPath',
-        destination.path,
+        '-Command',
+        'Import-Module Microsoft.PowerShell.Archive; Expand-Archive -Path "${escapePowershellString(zipFile.path)}" -DestinationPath "${escapePowershellString(destination.path)}" -Force',
       ], throwOnFailure: true);
     }
   } else if (Platform.isLinux || Platform.isMacOS) {

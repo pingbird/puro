@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:clock/clock.dart';
 import 'package:file/file.dart';
@@ -40,7 +41,8 @@ Future<void> updateEngineVersionFile({
   required FlutterConfig flutterConfig,
 }) async {
   // Run the script to update the engine version file
-  if (flutterConfig.updateEngineVersionScript.existsSync()) {
+  if (!Platform.isWindows &&
+      flutterConfig.updateEngineVersionScript.existsSync()) {
     await runProcess(
       scope,
       flutterConfig.updateEngineVersionScript.path,
@@ -391,7 +393,9 @@ Future<void> cloneFlutterWithSharedRefs({
     final sharedObjects = sharedRepository
         .childDirectory('.git')
         .childDirectory('objects');
-    alternatesFile.writeAsStringSync('${sharedObjects.path}\n');
+    alternatesFile.writeAsStringSync(
+      '${sharedObjects.path.replaceAll('\\', '/')}\n',
+    );
     await git.syncRemotes(repository: repository, remotes: remotes);
 
     // Delete the cache when we switch versions so the new version doesn't

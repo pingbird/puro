@@ -263,8 +263,7 @@ Future<void> createLinks({
       'Elevating to create a symlink, please enable developer mode in Windows '
       'settings to avoid this workaround',
     );
-    final args = [
-      '/c',
+    final command = [
       for (final link in paths.keys) ...[
         if (link != paths.keys.first) '&&',
         'mklink',
@@ -272,10 +271,9 @@ Future<void> createLinks({
         '"${escapeCmdString(link.path)}"',
         '"${escapeCmdString(paths[link]!)}"',
       ],
-    ];
+    ].join(' ');
     final startProc =
-        'Start-Process cmd -Wait -Verb runAs -ArgumentList '
-        '${args.map(escapePowershellString).map((e) => '"$e"').join(',')}';
+        'Start-Process cmd -Wait -Verb runAs -ArgumentList "/c ${escapePowershellString(command)}"';
     await runProcess(scope, 'powershell', [
       '-command',
       startProc,
