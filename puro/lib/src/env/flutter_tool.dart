@@ -176,6 +176,7 @@ Future<FlutterToolInfo> setUpFlutterTool({
               '--no-precompile',
           ],
           environment: {
+            'FLUTTER_ROOT': flutterConfig.sdkDir.path,
             'PUB_ENVIRONMENT': pubEnvironment,
             'PUB_CACHE': config.legacyPubCacheDir.path,
           },
