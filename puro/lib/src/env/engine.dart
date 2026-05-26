@@ -320,6 +320,12 @@ Future<void> syncFlutterCache({
   for (final file in cacheDir.listSync()) {
     cacheDirFiles.add(file.basename);
     if (cacheBlacklist.contains(file.basename)) {
+      // A previous puro version may have symlinked this into the shared
+      // cache; remove the link so flutter re-creates it locally.
+      if (fs.isLinkSync(file.path)) {
+        log.d('Deleting blacklisted ${file.basename} symlink');
+        fs.link(file.path).deleteSync();
+      }
       continue;
     }
     final sharedFile = sharedCacheDir.childFile(file.basename);
