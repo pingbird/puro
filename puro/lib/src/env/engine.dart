@@ -268,7 +268,11 @@ Future<Version> getDartSDKVersion({
 }
 
 /// These files shouldn't be shared between flutter installs.
-const cacheBlacklist = {'flutter_version_check.stamp', 'flutter.version.json'};
+const cacheBlacklist = {
+  'flutter_version_check.stamp',
+  'flutter.version.json',
+  'flutter_web_sdk',
+};
 
 extension EnvPrefsModelExtension on PuroEnvPrefsModel {
   bool get isPatched => hasPatched() && patched;
